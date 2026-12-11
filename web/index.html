@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Malaika AI | Antenatal care information</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header><div class="header-inner"><div><div class="brand">Malaika <span>AI</span></div><p id="tagline">Antenatal care information · Kenya</p></div><div class="settings"><label for="language" id="language-label">Language</label><select id="language"><option value="en">English</option><option value="sw">Kiswahili</option></select></div></div></header>
+  <main>
+    <section class="intro" aria-labelledby="intro-heading">
+      <h1 id="intro-heading">Antenatal care, made easier to understand.</h1>
+      <p id="intro-text">Ask about pregnancy care, clinic visits, healthy eating and common pregnancy concerns. Explore information from Kenya's Ministry of Health and the World Health Organization.</p>
+      <p class="mode" id="mode" role="status">Connecting...</p>
+    </section>
+    <section class="notice" aria-labelledby="notice-title">
+      <strong id="notice-title">For adults only (18+)</strong>
+      <p id="notice-text">Please do not share personal health information. This is a private educational prototype, not a substitute for a doctor or midwife. Use general questions rather than actual patient cases.</p>
+      <p class="emergency-contacts"><strong id="emergency-label">Emergency contacts in Kenya:</strong> <span id="national-label">National emergency services</span> <a href="id="national-one" href="tel:{{NATIONAL_1}}">{{NATIONAL_1}}</a> / <a href="id="national-two" href="tel:{{NATIONAL_2}}">{{NATIONAL_2}}</a> · <span id="redcross-label">Kenya Red Cross</span> <a href="id="redcross-number" href="tel:{{REDCROSS}}">{{REDCROSS}}</a>.</p>
+      <label class="consent"><input id="confirm" type="checkbox"><span id="consent-text">I am 18 or older and will not share personal health information.</span></label>
+    </section>
+    <section class="conversation" aria-label="Conversation">
+      <div class="conversation-top"><div><h2 id="conversation-title">Ask Malaika</h2><p id="conversation-hint">Choose a question to get started, or ask your own.</p></div><button id="reset" class="quiet" type="button">New chat</button></div>
+      <div id="examples" class="examples"></div>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <form id="chat-form"><label for="question" id="input-label">Your question</label><div class="composer"><textarea id="question" required maxlength="700" rows="2" placeholder="Ask about antenatal care..." disabled></textarea><button id="send" type="submit" disabled>Send</button></div><p id="composer-note" class="fine">Chats are not saved to disk.</p></form>
+      <p id="request-status" role="status" class="fine"></p>
+    </section>
+    <footer id="footer">Independent educational prototype. Not a clinical or emergency service.</footer>
+  </main>
+</body>
+</html>

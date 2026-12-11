@@ -1,0 +1,12 @@
+# Application and Gemini integration
+numpy>=1.26,<3
+pydantic>=2.10,<3
+python-dotenv>=1.0,<2
+google-genai==3.9.0
+
+# Notebook and evaluation
+matplotlib>=3.8,<4
+nbformat>=5.10,<6
+nbclient>=0.10,<1
+ipykernel>=6,<8
+jupyterlab>=4,<5

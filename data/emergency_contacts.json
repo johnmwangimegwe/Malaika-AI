@@ -1,0 +1,24 @@
+{
+  "country": "Kenya",
+  "checked": "2026-12-12",
+  "contacts": [
+    {
+      "name": "National emergency services",
+      "numbers": [
+        "999",
+        "112"
+      ],
+      "source": "Communications Authority of Kenya",
+      "url": "https://www.ca.go.ke/sites/default/files/CA/Numbering%20Plan/Telecommunication%20Numbering%20Plan%20for%20Kenya%20March%202025.pdf#page=30"
+    },
+    {
+      "name": "Kenya Red Cross",
+      "numbers": [
+        "1199"
+      ],
+      "source": "Kenya Red Cross Society, 18 June 2024 situation report",
+      "url": "https://www.redcross.or.ke/wp-content/uploads/2024/06/MAM-SitRep-18th-June-2024.pdf#page=1"
+    }
+  ],
+  "note": "Published contacts checked online, not test-called. Availability or dispatch is not guaranteed."
+}

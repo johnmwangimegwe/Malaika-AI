@@ -1,0 +1,81 @@
+# Secrets and credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+credentials.json
+client_secret*.json
+service-account*.json
+secrets.*
+.secrets/
+.direnv/
+
+# Python environments
+.venv/
+.venv*/
+venv/
+env/
+ENV/
+.python-version
+
+# Python build and caches
+__pycache__/
+*.py[cod]
+*.egg
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+coverage.xml
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+.jupyter/
+
+# Generated embedding vectors (regenerable; the manifest is kept as provenance)
+data/embeddings-*.npy
+
+# Evaluation run state that blocks a fresh reproduction
+evaluation/results/**/checkpoint.jsonl
+
+# Archives built from the repo
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+
+# Tooling residue
+.github/modernize/
+**/.runtime/
+node_modules/
+.vercel/
+
+# Editors
+.vscode/
+.idea/
+.vs/
+*.sublime-*
+.project
+.settings/
+*.swp
+*.swo
+*~
+
+# OS and logs
+.DS_Store
+._*
+.AppleDouble
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+*.log
+*.tmp

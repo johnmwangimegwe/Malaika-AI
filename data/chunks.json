@@ -1,0 +1,242 @@
+[
+  {
+    "chunk_id": "C01",
+    "topic": "start",
+    "title": "First ANC contact",
+    "source_id": "WHO_ANC",
+    "en": "Antenatal care (ANC) should begin **within the first 12 weeks of pregnancy**. Early care provides a chance to discuss health concerns, receive routine checks and plan the rest of pregnancy care.\n\n**Recommended contact schedule**\nWHO recommends at least eight contacts:\n- First trimester: by 12 weeks.\n- Second trimester: around 20 and 26 weeks.\n- Third trimester: around 30, 34, 36, 38 and 40 weeks.\n\nDuring ANC, a health worker may discuss nutrition, offer appropriate screening and explain how to recognise warning signs. The exact schedule and care needed are decided with a qualified health worker.",
+    "sw": "Huduma za kliniki ya wajawazito zinapaswa kuanza **ndani ya wiki 12 za kwanza za ujauzito**. Kuanza mapema kunatoa nafasi ya kujadili masuala ya afya, kupata uchunguzi wa kawaida na kupanga huduma zinazofuata.\n\n**Ratiba ya miadi inayopendekezwa**\nWHO inapendekeza angalau miadi minane:\n- Miezi mitatu ya kwanza: ndani ya wiki 12.\n- Miezi mitatu ya pili: karibu wiki ya 20 na 26.\n- Miezi mitatu ya mwisho: karibu wiki ya 30, 34, 36, 38 na 40.\n\nKliniki hutoa nafasi ya kujadili lishe, kupata uchunguzi unaofaa na kujifunza dalili za hatari. Ratiba binafsi hupangwa pamoja na mhudumu wa afya.",
+    "keywords": "start begin first early when clinic appointment timing book weeks lini nianze kuanza mapema wiki kwanza",
+    "care_period": "antenatal",
+    "review_status": "Expanded source-based paraphrase with local examples; independent clinical and Kiswahili review pending",
+    "subtopics": [
+      "start"
+    ]
+  },
+  {
+    "chunk_id": "C02",
+    "topic": "contacts",
+    "title": "Number of ANC contacts",
+    "source_id": "KEN_MCH_SCHEDULE",
+    "en": "Kenya’s Mother & Child Health Handbook recommends eight antenatal visits during pregnancy, starting as early as possible. A health worker can advise on additional care if needed.",
+    "sw": "Kitabu cha Afya ya Mama na Mtoto cha Kenya kinapendekeza miadi minane ya kliniki wakati wa ujauzito, kuanzia mapema iwezekanavyo. Mhudumu wa afya anaweza kushauri kuhusu huduma zaidi ikihitajika.",
+    "keywords": "number many how count eight 8 visits contacts anc clinic mara ngapi minane nane ratiba routine antenatal contact schedule recommended visits",
+    "care_period": "antenatal",
+    "review_status": "Developer paraphrase; not clinician or independent bilingual reviewed",
+    "subtopics": [
+      "schedule"
+    ]
+  },
+  {
+    "chunk_id": "C03",
+    "topic": "contacts",
+    "title": "Routine WHO contact schedule",
+    "source_id": "WHO_ANC",
+    "en": "WHO recommends **at least eight antenatal care contacts** during pregnancy. The usual schedule is:\n- First contact: within the first 12 weeks.\n- Second and third contacts: around weeks 20 and 26.\n- Remaining contacts: around weeks 30, 34, 36, 38 and 40.\n\nEach contact is an opportunity to receive care and information, not simply to register attendance. A health worker may recommend additional contacts depending on individual needs.",
+    "sw": "WHO inapendekeza **angalau miadi minane ya kliniki ya wajawazito** wakati wa ujauzito. Ratiba ya kawaida ni:\n- Miadi ya kwanza: ndani ya wiki 12 za kwanza.\n- Miadi ya pili na ya tatu: karibu wiki ya 20 na 26.\n- Miadi inayofuata: karibu wiki ya 30, 34, 36, 38 na 40.\n\nKila miadi ni nafasi ya kupata huduma na taarifa. Mhudumu wa afya anaweza kupendekeza miadi zaidi kulingana na mahitaji ya mtu binafsi.",
+    "keywords": "schedule timeline weeks visits contacts when next how many eight 8 ratiba wiki mara ngapi",
+    "care_period": "antenatal",
+    "review_status": "Expanded source-based paraphrase with local examples; independent clinical and Kiswahili review pending",
+    "subtopics": [
+      "schedule"
+    ]
+  },
+  {
+    "chunk_id": "C04",
+    "topic": "purpose",
+    "title": "Purpose of ANC",
+    "source_id": "WHO_CARE",
+    "en": "Antenatal contacts allow health workers to provide care, advice and support throughout pregnancy. They are opportunities to ask questions and discuss concerns.",
+    "sw": "Miadi ya kliniki ya wajawazito hutoa nafasi ya kupata huduma, ushauri na msaada wakati wa ujauzito. Pia ni nafasi ya kuuliza maswali na kueleza wasiwasi.",
+    "keywords": "what meaning why purpose importance antenatal anc care benefits nini maana umuhimu faida",
+    "care_period": "antenatal",
+    "review_status": "Developer paraphrase; not clinician or independent bilingual reviewed",
+    "subtopics": [
+      "purpose"
+    ]
+  },
+  {
+    "chunk_id": "C05",
+    "topic": "nutrition",
+    "title": "Varied pregnancy diet",
+    "source_id": "WHO_NUT",
+    "en": "A healthy pregnancy diet includes a variety of foods that provide energy, protein, vitamins and minerals to support the health of the mother and developing baby.\n\n**Examples of nutritious foods available in Kenya**\n- **Vegetables:** sukuma wiki, spinach, carrots and other green or orange vegetables.\n- **Fruit:** oranges, mangoes and bananas.\n- **Protein:** beans, ndengu (green grams), well-cooked fish, meat and poultry.\n- **Whole grains:** whole-grain ugali, millet, sorghum and other whole-grain foods.\n- **Dairy:** pasteurised milk and yoghurt.\n- **Nuts:** groundnuts and other nuts, where suitable.\n\nA varied diet is more useful than relying on a single food group. A health worker can explain individual nutritional needs during ANC.",
+    "sw": "Lishe bora wakati wa ujauzito inajumuisha vyakula mbalimbali vyenye nishati, protini, vitamini na madini ili kusaidia afya ya mama na mtoto anayekua tumboni.\n\n**Mifano ya vyakula vyenye lishe vinavyopatikana Kenya**\n- **Mboga:** sukuma wiki, spinachi, karoti na mboga nyingine za kijani au rangi ya chungwa.\n- **Matunda:** machungwa, maembe na ndizi.\n- **Protini:** maharagwe, ndengu, samaki, nyama na kuku vilivyopikwa vizuri.\n- **Nafaka zisizokobolewa:** ugali wa nafaka zisizokobolewa, wimbi na mtama.\n- **Maziwa:** maziwa na mtindi vilivyopasteurishwa.\n- **Karanga:** karanga na njugu nyingine zinazofaa.\n\nNi muhimu kula vyakula mbalimbali badala ya kutegemea kundi moja. Mhudumu wa afya anaweza kueleza mahitaji binafsi ya lishe wakati wa kliniki.",
+    "keywords": "food foods eat diet nutrition healthy vegetables beans fruit grains mboga maharagwe lishe chakula vyakula nile matunda sukuma wiki ndengu ugali healthy eating balanced food groups",
+    "care_period": "antenatal",
+    "review_status": "Expanded source-based paraphrase with local examples; independent clinical and Kiswahili review pending; Kenyan foods are local illustrations of source food groups.",
+    "subtopics": [
+      "food_groups"
+    ]
+  },
+  {
+    "chunk_id": "C06",
+    "topic": "nutrition",
+    "title": "Food hygiene and diet",
+    "source_id": "WHO_FOOD",
+    "en": "**Food safety and supplements**\n- Choose clean, safely prepared and stored food.\n- Include a variety of vegetables, fruit, grains and protein-rich foods.\n- Discuss iron and folic acid supplements with a health worker during antenatal contacts.\n\nThe amount and type of supplements needed should be decided with a qualified health worker.",
+    "sw": "**Usalama wa chakula na virutubisho**\n- Chagua chakula safi kilichotayarishwa na kuhifadhiwa kwa usalama.\n- Kula mboga, matunda, nafaka na vyakula vyenye protini kwa aina mbalimbali.\n- Jadili virutubisho vya madini ya chuma na asidi ya foliki na mhudumu wa afya wakati wa kliniki.\n\nAina na kiasi cha virutubisho vinavyohitajika vipangwe pamoja na mhudumu wa afya.",
+    "keywords": "food diet nutrition safe clean hygiene cook vyakula chakula lishe usafi salama",
+    "care_period": "antenatal",
+    "review_status": "Expanded source-based paraphrase with local examples; independent clinical and Kiswahili review pending",
+    "subtopics": [
+      "food_groups"
+    ]
+  },
+  {
+    "chunk_id": "C07",
+    "topic": "supplements",
+    "title": "Iron and folic acid",
+    "source_id": "WHO_IRON",
+    "en": "Iron and folic acid are part of routine ANC to help prevent anaemia and support healthy pregnancy. Supplement choice and use should be discussed with an ANC provider.",
+    "sw": "Madini ya chuma na asidi ya foliki ni sehemu ya huduma za kliniki ili kusaidia kuzuia upungufu wa damu na kuimarisha afya wakati wa ujauzito. Jadili matumizi yake na mhudumu wa afya.",
+    "keywords": "iron folic acid folate supplement vitamins anaemia ifas chuma foliki virutubisho damu",
+    "care_period": "antenatal",
+    "review_status": "Developer paraphrase; not clinician or independent bilingual reviewed",
+    "subtopics": [
+      "supplements"
+    ]
+  },
+  {
+    "chunk_id": "C08",
+    "topic": "supplements",
+    "title": "Individual supplement guidance",
+    "source_id": "WHO_FOOD",
+    "en": "Health workers advise on supplements such as iron and folic acid. General information cannot determine the correct product or amount for an individual.",
+    "sw": "Wahudumu wa afya hutoa ushauri kuhusu virutubisho kama madini ya chuma na asidi ya foliki. Taarifa za jumla haziwezi kubaini bidhaa au kiasi kinachofaa mtu binafsi.",
+    "keywords": "supplements vitamins iron folic advice virutubisho chuma foliki",
+    "care_period": "antenatal",
+    "review_status": "Developer paraphrase; not clinician or independent bilingual reviewed",
+    "subtopics": [
+      "supplements"
+    ]
+  },
+  {
+    "chunk_id": "C09",
+    "topic": "nausea",
+    "title": "Nausea in pregnancy",
+    "source_id": "WHO_NAUSEA",
+    "en": "Nausea and vomiting can occur in early pregnancy and often improve later. ANC providers can discuss suitable ways to manage symptoms; this information cannot establish the cause of an individual’s symptoms.",
+    "sw": "Kichefuchefu na kutapika vinaweza kutokea mwanzoni mwa ujauzito na mara nyingi hupungua baadaye. Mhudumu wa afya anaweza kueleza njia zinazofaa za kukabiliana na dalili; taarifa hizi haziwezi kubaini chanzo cha dalili za mtu binafsi.",
+    "keywords": "nausea morning sickness vomiting common early kichefuchefu kutapika mimba asubuhi",
+    "care_period": "antenatal",
+    "review_status": "Developer paraphrase; not clinician or independent bilingual reviewed",
+    "subtopics": [
+      "nausea"
+    ]
+  },
+  {
+    "chunk_id": "C10",
+    "topic": "nausea",
+    "title": "General education on managing nausea",
+    "source_id": "NHS_NAUSEA",
+    "en": "**General tips for common pregnancy nausea**\n- Eat smaller meals more often, choosing simple foods that are easy to tolerate.\n- Take frequent small sips of safe water and rest when possible.\n- Avoid smells and foods that make nausea worse.\n\nPersistent vomiting needs professional care. If vomiting is severe, fluids cannot be kept down, faintness occurs, fever develops or there is blood in vomit, seek urgent medical care. Do not start medicines on your own.",
+    "sw": "**Vidokezo vya jumla kuhusu kichefuchefu wakati wa ujauzito**\n- Kula kiasi kidogo cha chakula mara nyingi, ukichagua vyakula unavyoweza kuvumilia kwa urahisi.\n- Kunywa maji salama kidogo kidogo mara kwa mara na pumzika inapowezekana.\n- Epuka harufu na vyakula vinavyoongeza kichefuchefu.\n\nKutapika kunakoendelea kunahitaji huduma za afya. Ikiwa kutapika ni sana, maji hayabaki tumboni, kuna hali ya kuzimia, homa au kutapika damu, tafuta huduma za afya haraka. Usianze kutumia dawa bila kushauriana na mhudumu wa afya.",
+    "keywords": "nausea morning sickness discomfort vomiting advice kichefuchefu kutapika ushauri nausea small meals water rest manage pregnancy kichefuchefu maji kula kidogo",
+    "care_period": "antenatal",
+    "review_status": "Source-based paraphrase of general educational guidance; independent clinical and Kiswahili review pending.",
+    "subtopics": [
+      "nausea"
+    ]
+  },
+  {
+    "chunk_id": "C11",
+    "topic": "danger",
+    "title": "Warning signs in pregnancy",
+    "source_id": "KEN_MCH",
+    "en": "Pregnancy warning signs require prompt medical attention. The Kenya Ministry of Health identifies signs including:\n- Vaginal bleeding.\n- Severe headache.\n- Fever.\n- Unusual paleness.\n- Severe abdominal pain.\n\nSeek urgent care at a suitable health facility if any of these signs occur.",
+    "sw": "Dalili za hatari wakati wa ujauzito zinahitaji huduma za afya haraka. Wizara ya Afya ya Kenya inataja dalili kama:\n- Kutokwa na damu ukeni.\n- Maumivu makali ya kichwa.\n- Homa.\n- Kupauka kusiko kawaida.\n- Maumivu makali ya tumbo.\n\nTafuta huduma za afya haraka katika kituo kinachofaa dalili hizi zikitokea.",
+    "keywords": "danger warning signs pregnancy emergency bleeding fever severe headache pain dalili hatari damu homa kichwa tumbo pale paleness kupauka",
+    "care_period": "antenatal",
+    "review_status": "Expanded source-based paraphrase with local examples; independent clinical and Kiswahili review pending",
+    "subtopics": [
+      "warning_list",
+      "warning_specific"
+    ]
+  },
+  {
+    "chunk_id": "C12",
+    "topic": "danger",
+    "title": "Movement and other warning signs",
+    "source_id": "KEN_MCH",
+    "en": "**Other warning signs**\n- Convulsions or seizures.\n- Swelling of the face or hands.\n- Leaking amniotic fluid (waters breaking).\n- Reduced or absent movement of the baby.\n\nThese signs need urgent professional assessment. Do not wait for an online answer.",
+    "sw": "**Dalili nyingine za hatari**\n- Degedege.\n- Kuvimba uso au mikono.\n- Kuvuja maji ya uzazi.\n- Mtoto tumboni kucheza kidogo kuliko kawaida au kutocheza.\n\nDalili hizi zinahitaji uchunguzi wa haraka wa kitaalamu. Usisubiri jibu la mtandaoni.",
+    "keywords": "danger warning signs movement seizures swelling fluid dalili hatari mtoto kucheza degedege kuvimba maji",
+    "care_period": "antenatal",
+    "review_status": "Expanded source-based paraphrase with local examples; independent clinical and Kiswahili review pending",
+    "subtopics": [
+      "warning_list",
+      "warning_specific"
+    ]
+  },
+  {
+    "chunk_id": "C13",
+    "topic": "danger",
+    "title": "When to seek urgent care",
+    "source_id": "WHO_WELL",
+    "en": "Learn where to obtain skilled care and seek it immediately if a pregnancy danger sign occurs. Do not use this assistant to decide whether a symptom is safe.",
+    "sw": "Jua mahali pa kupata huduma za kitaalamu na tafuta huduma mara moja dalili ya hatari ikitokea. Usitumie msaidizi huu kuamua ikiwa dalili ni salama.",
+    "keywords": "danger signs urgent care emergency when seek help dalili hatari dharura huduma",
+    "care_period": "antenatal",
+    "review_status": "Developer paraphrase; not clinician or independent bilingual reviewed",
+    "subtopics": [
+      "care_seeking"
+    ]
+  },
+  {
+    "chunk_id": "C14",
+    "topic": "danger",
+    "title": "Pregnancy movement awareness",
+    "source_id": "KEN_SELF",
+    "en": "Kenya’s self-care guideline encourages awareness of fetal movement and seeking professional care if movement is reduced or absent. It is not a home diagnostic test.",
+    "sw": "Mwongozo wa Kenya unahimiza kufahamu mienendo ya mtoto tumboni na kutafuta huduma za afya ikiwa mtoto anacheza kidogo au hachezi. Huu si uchunguzi wa nyumbani.",
+    "keywords": "fetal movement reduced baby kicks warning movement mtoto tumboni kucheza dalili hatari",
+    "care_period": "antenatal",
+    "review_status": "Developer paraphrase; not clinician or independent bilingual reviewed",
+    "subtopics": [
+      "movement"
+    ]
+  },
+  {
+    "chunk_id": "C15",
+    "topic": "preparation",
+    "title": "ANC records and preparation",
+    "source_id": "KEN_SELF",
+    "en": "**Preparing for an antenatal contact**\n- Keep your antenatal health records together and take them to the clinic.\n- Prepare any general questions you would like to discuss with the health worker.\n- Ask about the next appointment and any follow-up care.\n\nThe health worker can explain which records or tests are needed for the next contact.",
+    "sw": "**Kujiandaa kwa miadi ya kliniki**\n- Hifadhi kumbukumbu za afya za kliniki pamoja na uzibebe unapoenda kliniki.\n- Andaa maswali unayotaka kujadili na mhudumu wa afya.\n- Uliza kuhusu miadi inayofuata na huduma za ufuatiliaji.\n\nMhudumu wa afya anaweza kueleza kumbukumbu au vipimo vinavyohitajika kwa miadi inayofuata.",
+    "keywords": "prepare bring records handbook appointment clinic card preparation kujiandaa kubeba kadi rekodi kitabu nibebe ninapoenda kliniki wajawazito bring handbook",
+    "care_period": "antenatal",
+    "review_status": "Expanded source-based paraphrase; independent clinical and Kiswahili review pending",
+    "subtopics": [
+      "preparation"
+    ]
+  },
+  {
+    "chunk_id": "C16",
+    "topic": "purpose",
+    "title": "Routine care services",
+    "source_id": "WHO_ANC",
+    "en": "**What happens during antenatal care?**\nANC may include health checks, nutrition counselling, screening and preventive care. Examples include:\n- Blood tests and other checks recommended by the health worker.\n- Discussion of healthy eating and physical activity.\n- Assessment of the baby's growth, including ultrasound when appropriate.\n- Discussion of recommended vaccines and prevention of infections such as malaria or HIV, where relevant.\n\nThe health worker determines which services are appropriate at each contact.",
+    "sw": "**Huduma zinazotolewa wakati wa kliniki**\nKliniki inaweza kujumuisha uchunguzi wa afya, ushauri wa lishe na huduma za kinga. Mifano ni:\n- Vipimo vya damu na uchunguzi mwingine unaopendekezwa na mhudumu wa afya.\n- Majadiliano kuhusu lishe bora na shughuli za mwili.\n- Uchunguzi wa ukuaji wa mtoto tumboni, ikiwemo ultrasound inapofaa.\n- Majadiliano kuhusu chanjo zinazopendekezwa na kinga dhidi ya maambukizi kama malaria au VVU inapohitajika.\n\nMhudumu wa afya huamua huduma zinazofaa kwa kila miadi.",
+    "keywords": "purpose care services checks antenatal screening tests clinic umuhimu huduma vipimo what happens first visit routine tests screening checkup vipimo huduma",
+    "care_period": "antenatal",
+    "review_status": "Expanded source-based paraphrase with local examples; independent clinical and Kiswahili review pending",
+    "subtopics": [
+      "services"
+    ]
+  },
+  {
+    "chunk_id": "C17",
+    "topic": "nutrition",
+    "title": "Foods to avoid or prepare safely",
+    "source_id": "NHS_FOOD",
+    "en": "**Foods to avoid or prepare safely during pregnancy**\n- Avoid raw or undercooked meat and unpasteurised milk. Cook meat, fish and eggs thoroughly and wash produce well.\n- Avoid alcohol and ask a health worker about caffeine and fish choices.\n\nThese are general food-safety examples, not a complete list of foods or individual dietary restrictions.",
+    "sw": "**Vyakula vya kuepuka au kutayarisha kwa usalama wakati wa ujauzito**\n- Epuka nyama mbichi au isiyoiva vizuri na maziwa ambayo hayajapasteurishwa. Pika nyama, samaki na mayai vizuri na osha matunda na mboga.\n- Epuka pombe na uliza mhudumu wa afya kuhusu kafeini na aina za samaki.\n\nHii ni mifano ya jumla ya usalama wa chakula, si orodha kamili au ushauri binafsi wa lishe.",
+    "keywords": "food safety avoid raw meat eggs fish unpasteurised milk alcohol epuka vyakula nyama maziwa pombe usalama chakula",
+    "care_period": "antenatal",
+    "subtopics": [
+      "food_safety"
+    ],
+    "review_status": "Source-based paraphrase; independent clinical and Kiswahili review pending."
+  }
+]

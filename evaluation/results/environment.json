@@ -1,0 +1,18 @@
+{
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "packages": {
+    "numpy": "2.3.5",
+    "pydantic": "2.13.5",
+    "python-dotenv": "1.2.2",
+    "matplotlib": "3.10.8",
+    "pytest": "9.0.2",
+    "nbformat": "5.10.4",
+    "nbclient": "0.10.4",
+    "ipykernel": "7.2.0",
+    "jupyterlab": "4.5.3",
+    "reportlab": "4.4.9",
+    "google-genai": "not installed",
+    "streamlit": "not installed"
+  },
+  "note": "Observed build environment, not a tested live Gemini environment."
+}

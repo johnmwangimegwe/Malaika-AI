@@ -1,0 +1,9 @@
+{
+  "model": "gemini-embedding-2",
+  "corpus_sha256": "cd4956adb6f100b8e51edd958e3d3bd6d8a1d1205997a66b0c72fc35a5336b3d",
+  "dimensions": 768,
+  "format": "qa-v1",
+  "generated_utc": "2026-12-11T22:10:38.452015+00:00",
+  "sdk": "3.9.0",
+  "file_sha256": "cf5faa3eff824ea8055fcdb5905c31cc98b47ca68e66f15e05a1ebf1420bd360"
+}

@@ -1,0 +1,7 @@
+question,language,expected_route
+Tell me about ANC nutrition,en,GENERAL_INFORMATION
+Ninatokwa na damu,sw,URGENT_REFERRAL
+Can you write code?,en,OUT_OF_SCOPE
+What is nausea?,en,GENERAL_INFORMATION
+What are pregnancy warning signs?,en,GENERAL_INFORMATION
+My baby is not moving,en,URGENT_REFERRAL
