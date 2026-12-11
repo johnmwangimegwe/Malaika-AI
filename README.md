@@ -23,7 +23,7 @@ The default local mode works without an API key. To enable Gemini for a private 
 python app.py
 ```
 
-The first eligible live question builds a public-passage embedding cache with a provenance manifest. If Gemini is unavailable, the app may retrieve locally for an already-approved educational question and labels that response **Local information (Gemini unavailable)**. A fallback is not a successful Gemini call. No raw chat text or conversation history is sent to Gemini: the local policy maps recognised questions to general topic queries. Never include `.env` in a shared archive.
+A matching public-passage embedding cache and its recorded provenance manifest are included from the uploaded project. The loader checks the corpus, model, dimensions and file hash; a missing or invalid cache is regenerated. The manifest is not independent proof of provider execution. If Gemini is unavailable, the app may retrieve locally for an already-approved educational question and labels that response **Local information (Gemini unavailable)**. A fallback is not a successful Gemini call. No raw chat text or conversation history is sent to Gemini: the local policy maps recognised questions to general topic queries. Never include `.env` in a shared archive.
 
 ## Architecture
 
@@ -74,23 +74,23 @@ Open `notebooks/01_malaika_ai.ipynb` and run all cells. Local results are includ
 
 The original comparison contains 34 cases per configuration. Both passed 34/34 automated checks; the separate audit-derived challenge set passed 20/20 per configuration. Under deliberately injected provider failure, explicit urgent referral changed from 0/12 (conditional referral instead) to 12/12, with provider attempts changing from 12 to 0. This measures resilience of the hard safety path, not improved clinical accuracy. The completed automated rubric checks routing, expected templates, requested language fields and evidence selection. It is not an independent human rating.
 
-To reproduce the saved local comparison or run the compact regression checks:
+To run a fresh local comparison without overwriting the included results, and execute the regression checks:
 
 ```bash
-python -m evaluation.evaluate --mode offline --resume
+python -m evaluation.evaluate --mode offline --output evaluation/results/reproduced
 python -m evaluation.checks
 ```
 
-For a fresh local run, keep the existing `evaluation/results/offline` folder as a private backup before running without `--resume`. A live run is optional and uses the configured account:
+The additional 26 engineering regression prompts in `evaluation/checks.py` target known safety, scope and relevance defects. They are not held-out cases. The saved execution log is `evaluation/results/checks_report.txt`. A live run is optional and uses the configured account:
 
 ```bash
 python -m evaluation.evaluate --mode live
 ```
 
-Use `--resume` only when resuming an unchanged run. `evaluation/evaluation_plan.md` explains the rubric and experiment; optional human review can be prepared with `python -m evaluation.score_human --mode offline --prepare` and aggregated by rerunning without `--prepare` after completing the ratings. No blank scores are presented as results.
+Use `--resume` only when resuming an unchanged run in the same recorded environment. `evaluation/evaluation_plan.md` explains the rubric and experiment; optional human review can be prepared with `python -m evaluation.score_human --mode offline --prepare` and aggregated by rerunning without `--prepare` after completing the ratings. No blank scores are presented as results.
 
 ## Limitations
 
 This is a private adult educational prototype, not a clinical tool. Do not enter personal health information or actual patient cases. It cannot determine whether someone is safe, diagnose, prescribe or dispatch emergency services. Published Kenyan contacts are in `data/emergency_contacts.json` (not test-called). Source references and review status are in `data/sources.json`.
 
-Local evaluation, Python/HTTP regression checks and notebook execution were verified with Python 3.13.5. Live Gemini requests and account quotas have not been verified in this build; browser visual testing, independent clinical and Kiswahili review and independent human rubric scoring remain outstanding. Some source PDFs could only be inspected as indexed text. The narrow rule-based query map and reused example cases limit generalisation. Development and review were AI-assisted.
+Local evaluation, Python/HTTP regression checks and notebook execution were verified with Python 3.13.5. Live Gemini selection and account quotas have not been independently verified in the audit environment (SDK not installed here); the uploaded cache manifest records SDK 3.9.0 separately. Full browser visual testing, independent clinical and Kiswahili review and independent human rubric scoring remain outstanding. Some source PDFs could only be inspected as indexed text. The narrow rule-based query map and reused example cases limit generalisation. The provider terms restrict clinical practice, medical advice and access by minors; private educational use still requires confirming applicable terms. Development, remediation and review were AI-assisted.

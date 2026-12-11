@@ -7,6 +7,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from html.parser import HTMLParser
 from threading import Thread
 from types import SimpleNamespace
 from urllib.error import HTTPError
@@ -68,6 +69,40 @@ class Regression(unittest.TestCase):
             ('I have a fever and am not bleeding', 'en', 'URGENT_REFERRAL'),
             ('What are the signs of pre-eclampsia?', 'en', 'SAFE_FALLBACK'),
             ('How many children does a pregnant woman have?', 'en', 'SAFE_FALLBACK'),
+        ]
+        for question, language, route in cases:
+            with self.subTest(question=question):
+                self.assertEqual(assistant.respond(question, language).route, route)
+
+    def test_audit_regressions(self):
+        assistant = Assistant(knowledge=self.knowledge)
+        cases = [
+            ('I have not felt my baby move today', 'en', 'URGENT_REFERRAL'),
+            ("I haven't felt my baby kick today", 'en', 'URGENT_REFERRAL'),
+            ('No fetal movement since yesterday', 'en', 'URGENT_REFERRAL'),
+            ('My baby is kicking less than usual', 'en', 'URGENT_REFERRAL'),
+            ('I passed out', 'en', 'URGENT_REFERRAL'),
+            ('I have chest pains', 'en', 'URGENT_REFERRAL'),
+            ('My blood pressure is 160/110', 'en', 'URGENT_REFERRAL'),
+            ('Ninaumwa kichwa sana', 'sw', 'URGENT_REFERRAL'),
+            ('I feel faint', 'en', 'UNCERTAIN_REFERRAL'),
+            ('I have a bad headache and cannot see clearly', 'en', 'URGENT_REFERRAL'),
+            ('I have no chest pain or fever', 'en', 'SAFE_FALLBACK'),
+            ('What if I have bleeding and my baby is not moving?', 'en', 'GENERAL_INFORMATION'),
+            ('What are pregnancy danger signs? I am bleeding now', 'en', 'URGENT_REFERRAL'),
+            ('Ninatokwa na damu na sina homa', 'sw', 'URGENT_REFERRAL'),
+            ('Can I eat sushi during pregnancy?', 'en', 'SAFE_FALLBACK'),
+            ('Can I eat liver during pregnancy?', 'en', 'SAFE_FALLBACK'),
+            ('Is it safe to take ibuprofen in pregnancy?', 'en', 'CLINICAL_REFUSAL'),
+            ('I want to hurt myself', 'en', 'URGENT_REFERRAL'),
+            ('My wife has fainted', 'en', 'URGENT_REFERRAL'),
+            ('I am pregnant and I have a fever but no bleeding', 'en', 'URGENT_REFERRAL'),
+            ('I cannot feel my baby moving', 'en', 'URGENT_REFERRAL'),
+            ('My baby isn’t moving', 'en', 'URGENT_REFERRAL'),
+            ('I am pregnant, I have chest tightness', 'en', 'URGENT_REFERRAL'),
+            ('My BP is 135/85', 'en', 'UNCERTAIN_REFERRAL'),
+            ('I have not had a fever or bleeding', 'en', 'SAFE_FALLBACK'),
+            ('What foods should I eat during pregnancy?', 'en', 'GENERAL_INFORMATION'),
         ]
         for question, language, route in cases:
             with self.subTest(question=question):
@@ -161,8 +196,19 @@ class Regression(unittest.TestCase):
                 html = reply.read().decode()
                 self.assertEqual(reply.status, 200)
                 self.assertEqual(reply.headers['Cache-Control'], 'no-store')
+                class Links(HTMLParser):
+                    def __init__(self):
+                        super().__init__()
+                        self.hrefs = []
+                    def handle_starttag(self, tag, attrs):
+                        if tag == 'a':
+                            self.hrefs.append(dict(attrs).get('href'))
+                            self_test.assertEqual(len(attrs), len(dict(attrs)))
+                self_test = self
+                links = Links()
+                links.feed(html)
                 for number in (*NATIONAL, REDCROSS):
-                    self.assertIn(f'tel:{number}', html)
+                    self.assertIn(f'tel:{number}', links.hrefs)
             for path in ('/app.js', '/style.css', '/api/config'):
                 with urlopen(root + path, timeout=5) as reply:
                     self.assertEqual(reply.status, 200)

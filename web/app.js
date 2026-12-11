@@ -29,7 +29,7 @@ const copy = {
     consent: 'Nina umri wa miaka 18 au zaidi na sitatoa taarifa binafsi za afya.',
     ask: 'Uliza Malaika', hint: 'Chagua swali la kuanzia au andika swali lako.', reset: 'Anza upya',
     question: 'Swali lako', placeholder: 'Uliza kuhusu huduma za afya wakati wa ujauzito...', send: 'Tuma',
-    note: 'Chats are not saved to disk.',
+    note: 'Mazungumzo hayahifadhiwi kwenye diski.',
     footer: 'Mfano huru wa programu ya elimu. Si huduma ya kliniki wala ya dharura.',
     offline: 'Taarifa za ndani', live: 'Hali ya Gemini', connecting: 'Inaunganisha...', unavailable: 'Huduma haipatikani',
     pending: 'Inaandaa jibu lako...', error: 'Huduma haipatikani kwa sasa. Tafadhali jaribu tena. Kwa hali ya dharura, tafuta huduma za afya mara moja au piga nambari za dharura zilizo hapo juu.',

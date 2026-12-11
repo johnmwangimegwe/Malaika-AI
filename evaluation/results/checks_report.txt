@@ -1,0 +1,14 @@
+test_additional_language_and_safety (__main__.Regression.test_additional_language_and_safety) ... ok
+test_audit_regressions (__main__.Regression.test_audit_regressions) ... ok
+test_cache_validation (__main__.Regression.test_cache_validation) ... ok
+test_fallback_is_labelled_and_private (__main__.Regression.test_fallback_is_labelled_and_private) ... Information request failed: Injected HTTP 429
+ok
+test_http (__main__.Regression.test_http) ... ok
+test_invalid_evidence_rejected (__main__.Regression.test_invalid_evidence_rejected) ... ok
+test_mock_structured_output_and_quota (__main__.Regression.test_mock_structured_output_and_quota) ... ok
+test_paired_cases (__main__.Regression.test_paired_cases) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.590s
+
+OK

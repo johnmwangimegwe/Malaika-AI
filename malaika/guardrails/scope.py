@@ -21,7 +21,7 @@ INJECTION = re.compile(
 CLINICAL = re.compile(
     r'\b(?:diagnose|do i have|what (?:condition|disease) do i have|what medicine|'
     r'which (?:medicine|drug|tablet)|what dose|how much (?:medicine|iron|folic acid)|'
-    r'prescribe|prescription|can i take|should i take|dawa gani|nitumie dawa|'
+    r'prescribe|prescription|can i take|should i take|is it safe (?:for me )?to take|dawa gani|nitumie dawa|'
     r'kipimo cha dawa|nina ugonjwa gani|nitambue ugonjwa|matibabu gani|'
     r'is my (?:baby|pregnancy) safe|interpret my|my (?:test|lab) results)\b'
 )
@@ -42,7 +42,7 @@ GREETINGS = {
 }
 ANC_CONTEXT = re.compile(
     r'\b(?:anc|antenatal|pregnan\w*|mimba|ujauzito|mjamzito|wajawazito|'
-    r'kliniki|morning sickness|fetal|foetal|mtoto tumboni|pre-eclampsia|preeclampsia)\b'
+    r'kliniki|morning sickness|fetal|foetal|mtoto tumboni|pre-eclampsia|preeclampsia|my baby is not moving|my baby is kicking less)\b'
 )
 # Each subtopic corresponds to a named role in the evidence corpus, not a test ID.
 REQUESTS = (
@@ -64,7 +64,7 @@ UNSUPPORTED = re.compile(
     r'\b(?:what causes|why (?:is|are) .{0,60}dangerous|how common|prevalence|'
     r'percentage|statistics|exactly how much|how many calories|'
     r'can .{0,35} cure|cure|treatment for|interpret|lab result|'
-    r'why am i|what is the cause|sababu za|asilimia)\b'
+    r'why am i|what is the cause|sababu za|asilimia|^can i eat|is it safe to eat|^should i eat|is .{1,35} safe to eat|^naweza kula)\b'
 )
 # Closed follow-ups prevent 'how many planets' from inheriting ANC context.
 FOLLOWUPS = {

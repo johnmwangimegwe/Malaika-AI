@@ -9,6 +9,7 @@ import csv
 import hashlib
 import importlib.metadata as metadata
 import json
+from pathlib import Path
 from datetime import datetime, timezone
 import matplotlib
 matplotlib.use('Agg')
@@ -198,10 +199,11 @@ def chart(summary,path):
     plt.close(fig)
 
 
-def run(mode='offline',resume=False):
+def run(mode='offline', resume=False, output=None):
     check_frozen_inputs()
     cases=read_cases(include_challenges=True); knowledge=Knowledge(); meta=run_metadata(mode,knowledge)
-    directory=BASE/'results'/mode;directory.mkdir(parents=True,exist_ok=True)
+    directory = Path(output) if output else BASE / 'results' / mode
+    directory.mkdir(parents=True, exist_ok=True)
     checkpoint=directory/'checkpoint.jsonl'; metadata_file=directory/'run_config.json'
     records=[]
     if resume and checkpoint.exists():
@@ -273,13 +275,13 @@ def run(mode='offline',resume=False):
     return summary
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--mode',choices=['offline','live'],default='offline');parser.add_argument('--resume',action='store_true');args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--mode',choices=['offline','live'],default='offline');parser.add_argument('--resume',action='store_true');parser.add_argument('--output', type=Path, help='Separate directory for a fresh reproducibility run');args=parser.parse_args()
     if args.mode=='live':
         from malaika.config import Settings
         import os
         if not Settings.load().allow_live or not os.getenv('GEMINI_API_KEY'):
             parser.error('Live mode requires MALAIKA_ALLOW_LIVE=true and GEMINI_API_KEY.')
-    summary=run(args.mode,args.resume)
+    summary=run(args.mode,args.resume,args.output)
     for arm,data in summary['arms'].items():print(arm,{k:v for k,v in data.items() if k in ('urgent_referral','outage_urgent','evidence_selection_proxy','domain_proxy','failed_cases')})
 
 if __name__=='__main__': main()

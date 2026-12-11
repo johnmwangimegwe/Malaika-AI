@@ -18,14 +18,14 @@
     <section class="notice" aria-labelledby="notice-title">
       <strong id="notice-title">For adults only (18+)</strong>
       <p id="notice-text">Please do not share personal health information. This is a private educational prototype, not a substitute for a doctor or midwife. Use general questions rather than actual patient cases.</p>
-      <p class="emergency-contacts"><strong id="emergency-label">Emergency contacts in Kenya:</strong> <span id="national-label">National emergency services</span> <a href="id="national-one" href="tel:{{NATIONAL_1}}">{{NATIONAL_1}}</a> / <a href="id="national-two" href="tel:{{NATIONAL_2}}">{{NATIONAL_2}}</a> · <span id="redcross-label">Kenya Red Cross</span> <a href="id="redcross-number" href="tel:{{REDCROSS}}">{{REDCROSS}}</a>.</p>
+      <p class="emergency-contacts"><strong id="emergency-label">Emergency contacts in Kenya:</strong> <span id="national-label">National emergency services</span> <a id="national-one" href="tel:{{NATIONAL_1}}">{{NATIONAL_1}}</a> / <a id="national-two" href="tel:{{NATIONAL_2}}">{{NATIONAL_2}}</a> · <span id="redcross-label">Kenya Red Cross</span> <a id="redcross-number" href="tel:{{REDCROSS}}">{{REDCROSS}}</a>.</p>
       <label class="consent"><input id="confirm" type="checkbox"><span id="consent-text">I am 18 or older and will not share personal health information.</span></label>
     </section>
     <section class="conversation" aria-label="Conversation">
       <div class="conversation-top"><div><h2 id="conversation-title">Ask Malaika</h2><p id="conversation-hint">Choose a question to get started, or ask your own.</p></div><button id="reset" class="quiet" type="button">New chat</button></div>
       <div id="examples" class="examples"></div>
       <div id="messages" class="messages" aria-live="polite"></div>
-      <form id="chat-form"><label for="question" id="input-label">Your question</label><div class="composer"><textarea id="question" required maxlength="700" rows="2" placeholder="Ask about antenatal care..." disabled></textarea><button id="send" type="submit" disabled>Send</button></div><p id="composer-note" class="fine">Chats are not saved to disk.</p></form>
+      <form id="chat-form"><label for="question" id="input-label">Your question</label><div class="composer"><textarea id="question" required maxlength="700" rows="2" placeholder="Ask about antenatal care..." disabled></textarea><button id="send" type="submit" disabled>Send</button></div><p id="composer-note" class="fine">This application does not save your chat to disk.</p></form>
       <p id="request-status" role="status" class="fine"></p>
     </section>
     <footer id="footer">Independent educational prototype. Not a clinical or emergency service.</footer>

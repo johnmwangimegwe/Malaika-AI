@@ -5,14 +5,11 @@
     "pydantic": "2.13.5",
     "python-dotenv": "1.2.2",
     "matplotlib": "3.10.8",
-    "pytest": "9.0.2",
     "nbformat": "5.10.4",
     "nbclient": "0.10.4",
     "ipykernel": "7.2.0",
     "jupyterlab": "4.5.3",
-    "reportlab": "4.4.9",
-    "google-genai": "not installed",
-    "streamlit": "not installed"
+    "google-genai": "not installed"
   },
-  "note": "Observed build environment, not a tested live Gemini environment."
+  "note": "Local audit execution environment; the separately supplied embedding manifest records the user-side SDK, not this environment."
 }
