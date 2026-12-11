@@ -41,6 +41,7 @@ htmlcov/
 
 # Generated embedding vectors (regenerable; the manifest is kept as provenance)
 data/embeddings-*.npy
+!data/embeddings-05863f6824de11be9f91198c.npy
 
 # Evaluation run state that blocks a fresh reproduction
 evaluation/results/**/checkpoint.jsonl
@@ -79,3 +80,5 @@ desktop.ini
 $RECYCLE.BIN/
 *.log
 *.tmp
+.vercel
+.env*

@@ -17,7 +17,7 @@ from unittest.mock import patch
 
 import numpy as np
 
-from app import make_server
+from app import app as vercel_app, make_server
 from malaika.assistant import Assistant
 from malaika.config import Settings, DATA, DIMENSIONS
 from malaika.contracts import Context, Draft
@@ -180,6 +180,35 @@ class Regression(unittest.TestCase):
             next(target.glob('embeddings-*.npy')).write_bytes(b'invalid cache')
             Knowledge(target).dense_index(mock)
             self.assertEqual(mock.calls, 2)
+
+    def test_vercel_asgi(self):
+        from fastapi.testclient import TestClient
+
+        sid = str(uuid4())
+        question = dict(session_id=sid, question='When should antenatal care begin?',
+                        language='en', adult_confirmed=True)
+        with patch('app.ASGI_ASSISTANT', Assistant(knowledge=self.knowledge)):
+            with TestClient(vercel_app) as client:
+                page = client.get('/')
+                self.assertEqual(page.status_code, 200)
+                self.assertIn('Cache-Control', page.headers)
+                self.assertIn(f'tel:{NATIONAL[0]}', page.text)
+                self.assertEqual(client.get('/app.js').status_code, 200)
+                self.assertEqual(client.get('/api/config').status_code, 200)
+                self.assertEqual(client.post('/api/chat', json=question).json()['route'],
+                                 'GENERAL_INFORMATION')
+                self.assertEqual(client.post(
+                    '/api/chat', json=question,
+                    headers={'Origin': 'https://other.example'}
+                ).status_code, 403)
+                urgent = dict(question, question='I am bleeding')
+                self.assertEqual(client.post('/api/chat', json=urgent).json()['route'],
+                                 'URGENT_REFERRAL')
+                self.assertEqual(client.post('/api/chat', json=question).json()['path'],
+                                 'session_safety')
+                self.assertEqual(client.post(
+                    '/api/reset', json={'session_id': sid}
+                ).json(), {'reset': True})
 
     def test_http(self):
         server = make_server(0)

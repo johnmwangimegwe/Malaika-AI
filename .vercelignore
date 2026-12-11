@@ -1,0 +1,16 @@
+.env
+.env.*
+.github.zip
+.venv
+.venv/**
+.git
+.git/**
+.vercel
+.vercel/**
+evaluation
+evaluation/**
+notebooks
+notebooks/**
+__pycache__
+__pycache__/**
+*.pyc

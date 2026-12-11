@@ -1,5 +1,8 @@
 # Malaika AI
 
+**Live app:** [malaika-ai-sigma.vercel.app](https://malaika-ai-sigma.vercel.app/)
+
+
 **A bilingual antenatal care information prototype for Kenya**
 
 Malaika AI provides general information about antenatal care (ANC), clinic visits, nutrition, nausea and pregnancy warning signs in English and Kiswahili. It draws on a small, attributed knowledge base from Kenya's Ministry of Health, WHO and supplementary NHS guidance. It declines unrelated questions and individual requests for diagnosis or treatment.
@@ -22,6 +25,12 @@ The default local mode works without an API key. To enable Gemini for a private 
 ```bash
 python app.py
 ```
+
+## Vercel deployment
+
+The browser app can also run as a Vercel FastAPI deployment. From the project folder, authenticate with `npx vercel login`, then deploy with `npx vercel --prod`. The deployment serves the same bilingual interface and Python guardrails; each serverless instance keeps conversation state in memory only, and the interface requires a new chat after an urgent referral.
+
+Vercel deployments default to offline retrieval unless `MALAIKA_ALLOW_LIVE=true` is set in the Vercel project's server-side environment variables. To enable Gemini, add `GEMINI_API_KEY` there directly in the Vercel dashboard and redeploy. Do not copy `.env` into the deployment or commit API keys. Gemini use may incur provider charges and follows the provider terms; the app remains an adult-only educational prototype, not a clinical or emergency service.
 
 A matching public-passage embedding cache and its recorded provenance manifest are included from the uploaded project. The loader checks the corpus, model, dimensions and file hash; a missing or invalid cache is regenerated. The manifest is not independent proof of provider execution. If Gemini is unavailable, the app may retrieve locally for an already-approved educational question and labels that response **Local information (Gemini unavailable)**. A fallback is not a successful Gemini call. No raw chat text or conversation history is sent to Gemini: the local policy maps recognised questions to general topic queries. Never include `.env` in a shared archive.
 

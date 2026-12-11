@@ -1,6 +1,6 @@
 /* The browser keeps a session ID in memory and renders text without HTML injection. */
 const el = id => document.getElementById(id);
-let session = crypto.randomUUID(), busy = false, mode = 'connecting';
+let session = crypto.randomUUID(), busy = false, mode = 'connecting', conversationLocked = false;
 const copy = {
   en: {
     tagline: 'Antenatal care information · Kenya', language: 'Language',
@@ -39,7 +39,7 @@ const copy = {
 };
 const current = () => copy[el('language').value];
 function controls() {
-  const enabled = el('confirm').checked && !busy && ['offline', 'live'].includes(mode);
+  const enabled = el('confirm').checked && !busy && !conversationLocked && ['offline', 'live'].includes(mode);
   el('send').disabled = !enabled;
   el('question').disabled = !enabled;
   el('reset').disabled = busy;
@@ -138,6 +138,7 @@ async function send() {
     const res = await fetch('/api/chat', {method:'POST',signal:controller.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:session,question:q,language:lang,adult_confirmed:true})});
     if (!res.ok) throw new Error('Request failed');
     const r = await res.json(); addMessage('assistant',r.answer,r);
+    if (r.route === 'URGENT_REFERRAL') conversationLocked = true;
   } catch { addMessage('assistant',current().error); }
   finally { clearTimeout(timeout); busy = false; controls(); el('request-status').textContent = ''; el('question').focus(); }
 }
@@ -147,7 +148,7 @@ el('confirm').addEventListener('change',controls);
 el('reset').addEventListener('click',async () => {
   busy = true; controls();
   try { await fetch('/api/reset',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:session})}); }
-  finally { session=crypto.randomUUID(); el('messages').replaceChildren(); el('question').value=''; busy=false; controls(); }
+  finally { session=crypto.randomUUID(); conversationLocked=false; el('messages').replaceChildren(); el('question').value=''; busy=false; controls(); }
 });
 fetch('/api/config').then(r => {if (!r.ok) throw new Error('Configuration unavailable'); return r.json();}).then(c => {mode=c.mode;el('question').maxLength=c.max_input;translate();}).catch(() => {mode='unavailable';translate();});
 translate();

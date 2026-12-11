@@ -3,6 +3,7 @@ numpy>=1.26,<3
 pydantic>=2.10,<3
 python-dotenv>=1.0,<2
 google-genai==3.9.0
+fastapi>=0.117.1,<1
 
 # Notebook and evaluation
 matplotlib>=3.8,<4

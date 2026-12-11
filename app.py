@@ -9,8 +9,11 @@ import os
 from collections import OrderedDict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Lock
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urlsplit
 from uuid import UUID
+from fastapi import FastAPI, Request
+from fastapi.responses import FileResponse, JSONResponse, Response as HTTPResponse
+from starlette.concurrency import run_in_threadpool
 from malaika.assistant import Assistant
 from malaika.config import ROOT, MAX_INPUT, Settings
 from malaika.contracts import Context
@@ -18,6 +21,139 @@ from malaika.guardrails.templates import NATIONAL, REDCROSS
 
 WEB = ROOT / 'web'
 MAX_BODY = 8192
+ASGI_SETTINGS = Settings.load()
+ASGI_MODE = 'live' if ASGI_SETTINGS.allow_live else 'offline'
+ASGI_ASSISTANT = Assistant(mode=ASGI_MODE)
+ASGI_SESSIONS = OrderedDict()
+ASGI_LOCK = Lock()
+
+app = FastAPI()
+
+
+@app.middleware('http')
+async def security_headers(request, call_next):
+    response = await call_next(request)
+    response.headers['Cache-Control'] = 'no-store'
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    response.headers['Referrer-Policy'] = 'no-referrer'
+    response.headers['X-Frame-Options'] = 'DENY'
+    response.headers['Content-Security-Policy'] = (
+        "default-src 'self'; script-src 'self'; style-src 'self'; "
+        "connect-src 'self'; img-src 'self'; object-src 'none'; "
+        "base-uri 'none'; frame-ancestors 'none'"
+    )
+    return response
+
+
+def _same_origin(request):
+    origin = request.headers.get('Origin')
+    if not origin:
+        return True
+    parsed = urlsplit(origin)
+    host = request.headers.get('host', '')
+    scheme = request.headers.get('x-forwarded-proto', request.url.scheme).split(',')[0].strip()
+    return parsed.scheme == scheme and parsed.netloc.lower() == host.lower()
+
+
+async def _json_body(request):
+    if request.headers.get('content-type', '').split(';', 1)[0].strip().lower() != 'application/json':
+        return None
+    content_length = request.headers.get('content-length')
+    if content_length:
+        try:
+            if not 0 < int(content_length) <= MAX_BODY:
+                return None
+        except ValueError:
+            return None
+    raw = await request.body()
+    if not 0 < len(raw) <= MAX_BODY:
+        return None
+    try:
+        return json.loads(raw)
+    except (ValueError, UnicodeDecodeError):
+        return None
+
+
+def _valid_session(data):
+    try:
+        return str(UUID(data['session_id']))
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return None
+
+
+@app.get('/')
+async def home():
+    payload = (WEB / 'index.html').read_text(encoding='utf-8')
+    for token, number in zip(('NATIONAL_1', 'NATIONAL_2', 'REDCROSS'),
+                             (*NATIONAL, REDCROSS)):
+        payload = payload.replace('{{' + token + '}}', number)
+    return HTTPResponse(payload, media_type='text/html; charset=utf-8')
+
+
+@app.get('/api/config')
+async def api_config():
+    return {'mode': ASGI_MODE, 'max_input': MAX_INPUT, 'prototype_only': True}
+
+
+@app.get('/{asset}')
+async def static_asset(asset):
+    if asset not in ('style.css', 'app.js'):
+        return JSONResponse({'error': 'Not found'}, status_code=404)
+    return FileResponse(WEB / asset)
+
+
+@app.post('/api/chat')
+async def api_chat(request: Request):
+    if not _same_origin(request):
+        return JSONResponse(
+            {'error': 'Only same-origin requests are accepted.'}, status_code=403
+        )
+    data = await _json_body(request)
+    session = _valid_session(data) if isinstance(data, dict) else None
+    if (session is None or data.get('adult_confirmed') is not True
+            or not isinstance(data.get('question'), str)
+            or data.get('language') not in ('en', 'sw')):
+        return JSONResponse(
+            {'error': 'Invalid request. Confirm adult-only use and submit a question.'},
+            status_code=400,
+        )
+
+    def respond():
+        with ASGI_LOCK:
+            context = ASGI_SESSIONS.setdefault(session, Context())
+            ASGI_SESSIONS.move_to_end(session)
+            while len(ASGI_SESSIONS) > 128:
+                ASGI_SESSIONS.popitem(last=False)
+            return ASGI_ASSISTANT.respond(
+                data['question'], data['language'], context
+            ).as_dict()
+
+    try:
+        return await run_in_threadpool(respond)
+    except Exception:
+        return JSONResponse(
+            {'error': 'The service could not complete the request.'},
+            status_code=500,
+        )
+
+
+@app.post('/api/reset')
+async def api_reset(request: Request):
+    if not _same_origin(request):
+        return JSONResponse(
+            {'error': 'Only same-origin requests are accepted.'}, status_code=403
+        )
+    data = await _json_body(request)
+    session = _valid_session(data) if isinstance(data, dict) else None
+    if session is None:
+        return JSONResponse({'error': 'Invalid request.'}, status_code=400)
+
+    def reset():
+        with ASGI_LOCK:
+            ASGI_SESSIONS.pop(session, None)
+
+    await run_in_threadpool(reset)
+    return {'reset': True}
 
 def make_server(port=8501, mode='offline'):
     """Create one local server and keep session state in memory only."""
